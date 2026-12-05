@@ -1,6 +1,7 @@
 name = "cloudtab-email"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+workers_dev = false
 
 # wrangler secret put CLOUDTAB_URL
 # wrangler secret put CLOUDTAB_TOKEN
