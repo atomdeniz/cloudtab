@@ -1,0 +1,10 @@
+.env
+rules.yml
+data/
+*.db
+*.db-*
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/

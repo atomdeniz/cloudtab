@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cloudtab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Sections">
+    <div class="brand"><div class="logo">◎</div>cloudtab</div>
+    <button class="navbtn" data-view="overview" aria-current="page"><span class="ic">◧</span><span data-t="nav.overview"></span></button>
+    <button class="navbtn" data-view="invoices"><span class="ic">▤</span><span data-t="nav.invoices"></span><span class="count" id="inv-count"></span></button>
+    <button class="navbtn" data-view="alerts"><span class="ic">◔</span><span data-t="nav.alerts"></span><span class="count" id="alert-count" hidden></span></button>
+    <button class="navbtn" data-view="sources"><span class="ic">⇄</span><span data-t="nav.sources"></span></button>
+    <div class="spacer"></div>
+    <div class="fresh" id="fresh"></div>
+  </nav>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h1 id="view-title"></h1>
+        <div class="sub" id="subtitle"></div>
+      </div>
+      <div class="controls">
+        <button class="iconbtn" id="upload-btn"><span data-t="ui.upload"></span></button>
+        <input type="file" id="file" multiple accept=".pdf,.eml,message/rfc822,application/pdf" hidden>
+        <button class="iconbtn" id="sync-btn" data-t-title="ui.sync">↻</button>
+        <button class="iconbtn" id="privacy" aria-pressed="false" data-t-title="ui.hide_amounts">◌</button>
+        <button class="iconbtn lang" id="lang">EN</button>
+        <button class="iconbtn" id="theme" data-t-title="ui.theme">◐</button>
+      </div>
+    </div>
+
+    <section class="view active" id="v-overview"></section>
+    <section class="view" id="v-invoices">
+      <div class="card">
+        <div class="toolbar">
+          <input class="search" id="q">
+          <span id="pchips"></span>
+        </div>
+        <table>
+          <thead><tr>
+            <th data-t="col.period"></th><th data-t="col.provider"></th><th data-t="col.number"></th>
+            <th data-t="col.status"></th><th data-t="col.source"></th><th class="r" data-t="col.original"></th><th class="r" data-t="col.amount"></th>
+          </tr></thead>
+          <tbody class="click" id="inv-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="view" id="v-alerts"><div class="card"><ul class="alerts" id="alert-list"></ul></div></section>
+    <section class="view" id="v-sources"></section>
+  </main>
+</div>
+
+<div class="drawer-bg" id="dbg"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="dropzone" id="dropzone"><div data-t="ui.drop"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Copy to <data dir>/rules.yml. Line items whose description matches `match`
+# (case-insensitive regex) are grouped under `category` in "Where the money goes".
+categories:
+  - match: "cloud server|cax\\d+|cpx\\d+|cx\\d+|ec2|droplet|instance"
+    category: Servers
+  - match: "storage box|volume|s3|glacier|r2|backup|snapshot"
+    category: Storage & backups
+  - match: "ipv4|ipv6|floating ip|primary ip"
+    category: IP addresses
+  - match: "registrar|domain"
+    category: Domains

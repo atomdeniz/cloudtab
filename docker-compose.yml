@@ -1,0 +1,10 @@
+services:
+  cloudtab:
+    image: ghcr.io/atomdeniz/cloudtab:latest
+    container_name: cloudtab
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data
+    ports:
+      - "8080:8080"

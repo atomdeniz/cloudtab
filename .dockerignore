@@ -1,0 +1,8 @@
+.venv
+.git
+data
+tests
+worker
+.env
+*.md
+!README.md
